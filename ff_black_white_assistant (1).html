@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>FF Black & White Assistant</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#151515;--line:#303030;--muted:#aaa;--white:#f5f5f5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#292929 0,#080808 42%);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 44px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.logo{font-weight:900;letter-spacing:.12em}.pill{border:1px solid #555;border-radius:999px;padding:6px 10px;font-size:11px;color:#ddd}
+h1{font-size:clamp(27px,7vw,42px);line-height:1.05;margin:10px 0}
+.sub{color:var(--muted);line-height:1.5;margin:0 0 20px}
+.hero,.card{background:linear-gradient(145deg,#1b1b1b,#101010);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 12px 35px #0007}
+.hero{margin-bottom:14px}.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.status{font-size:12px;color:#bbb}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ddd;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card h2{font-size:16px;margin:0 0 7px}.card p{font-size:13px;color:var(--muted);line-height:1.45;margin:0 0 14px}
+button,a.btn{border:1px solid #eee;background:#eee;color:#090909;padding:11px 14px;border-radius:12px;font-weight:750;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;width:100%}
+button.secondary,a.secondary{background:#171717;color:#eee;border-color:#555}
+.full{margin-top:12px}.section{margin-top:18px}.section-title{font-size:12px;letter-spacing:.15em;color:#aaa;margin:0 0 10px}
+label{display:block;color:#ccc;font-size:12px;margin:12px 0 7px}
+input,select{width:100%;background:#090909;border:1px solid #444;border-radius:10px;padding:11px;color:#fff;font:inherit}
+.result{margin-top:12px;padding:12px;border:1px solid #393939;background:#0c0c0c;border-radius:12px;color:#ddd;font-size:13px;line-height:1.5}
+canvas{width:100%;height:auto;display:block;background:#090909;border:1px solid #383838;border-radius:14px;touch-action:manipulation}
+.note{color:#999;font-size:11px;line-height:1.5;margin-top:16px}
+footer{text-align:center;color:#777;font-size:11px;margin-top:24px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.wrap{padding:17px 13px 34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">BW / FF ASSISTANT</div><div class="pill">WEB EDITION</div></header>
+<h1>BLACK & WHITE<br>TRAINING HUB</h1>
+<p class="sub">Dashboard latihan mobile untuk membantu mengasah aim dan mengatur sensitivitas. Tidak mengubah atau membaca data Free Fire.</p>
+
+<section class="hero">
+ <div class="hero-top"><strong>CONTROL CENTER</strong><span class="status"><i class="dot"></i>READY</span></div>
+ <p class="sub" style="margin:9px 0 0">Pilih modul latihan di bawah. Semua fitur berjalan di browser.</p>
+</section>
+
+<div class="grid">
+ <section class="card">
+  <h2>🎯 Drag HS Training</h2>
+  <p>Latihan menggeser bidikan ke target latihan. Bukan auto-aim di dalam game.</p>
+  <button onclick="document.querySelector('#training').scrollIntoView({behavior:'smooth'})">Buka latihan</button>
+ </section>
+ <section class="card">
+  <h2>📡 ESP Moco Simulator</h2>
+  <p>Radar simulasi dengan titik target contoh. Tidak melacak pemain Free Fire.</p>
+  <button class="secondary" onclick="document.querySelector('#radar').scrollIntoView({behavior:'smooth'})">Buka simulator</button>
+ </section>
+ <section class="card">
+  <h2>🎮 Sensitivity Helper</h2>
+  <p>Catat dan sesuaikan nilai sensitivitas secara manual.</p>
+  <button class="secondary" onclick="document.querySelector('#sensitivity').scrollIntoView({behavior:'smooth'})">Atur sensitivitas</button>
+ </section>
+ <section class="card">
+  <h2>🌐 VPN</h2>
+  <p>Buka penyedia VPN resmi. Koneksi VPN dikelola aplikasi/provider, bukan halaman ini.</p>
+  <a class="btn secondary" href="https://www.cloudflare.com/warp/" target="_blank" rel="noopener">Info Cloudflare WARP ↗</a>
+ </section>
+</div>
+
+<section class="section card" id="training">
+ <div class="section-title">MODULE 01 / AIM PRACTICE</div>
+ <h2>Drag Headshot Trainer</h2>
+ <p>Ketuk target lingkaran pada area latihan. Coba raih skor setinggi mungkin dalam 30 detik.</p>
+ <canvas id="aim" width="640" height="340" aria-label="Area latihan target"></canvas>
+ <div class="grid" style="margin-top:12px">
+  <div class="result">SKOR: <strong id="score">0</strong></div>
+  <div class="result">WAKTU: <strong id="time">30</strong> detik</div>
+ </div>
+ <button class="full" id="start">Mulai / Ulangi latihan</button>
+</section>
+
+<section class="section card" id="radar">
+ <div class="section-title">MODULE 02 / RADAR SIMULATION</div>
+ <h2>ESP Moco Simulator</h2>
+ <p>Radar contoh untuk latihan membaca posisi target. Titik dibuat acak dan tidak terhubung ke Free Fire.</p>
+ <canvas id="radarCanvas" width="640" height="340"></canvas>
+ <button class="secondary full" id="refreshRadar">Acak posisi simulasi</button>
+</section>
+
+<section class="section card" id="sensitivity">
+ <div class="section-title">MODULE 03 / SETTINGS</div>
+ <h2>Sensitivity Helper</h2>
+ <p>Gunakan sebagai catatan awal. Nilai terbaik bergantung pada perangkat dan kebiasaan bermain.</p>
+ <label for="general">General (0–200)</label><input id="general" type="number" min="0" max="200" value="95">
+ <label for="red">Red Dot (0–200)</label><input id="red" type="number" min="0" max="200" value="90">
+ <label for="scope2">2x Scope (0–200)</label><input id="scope2" type="number" min="0" max="200" value="85">
+ <label for="scope4">4x Scope (0–200)</label><input id="scope4" type="number" min="0" max="200" value="80">
+ <label for="device">Ukuran layar</label>
+ <select id="device"><option value="small">HP compact</option><option value="medium" selected>HP standar</option><option value="large">HP layar besar</option></select>
+ <button class="full" id="save">Simpan catatan di perangkat</button>
+ <div class="result" id="saved">Belum ada catatan tersimpan.</div>
+</section>
+<p class="note">Catatan keamanan: halaman ini tidak menyediakan cheat, auto-aim, wallhack/ESP nyata, injeksi, bypass anti-cheat, atau jaminan anti-ban. Tombol VPN hanya membuka informasi penyedia; untuk mengaktifkan VPN, pasang dan gunakan aplikasi resmi penyedia tersebut.</p>
+<footer>BLACK & WHITE ASSISTANT · Browser-only training tools</footer>
+</div>
+<script>
+const aim=document.getElementById('aim'),ctx=aim.getContext('2d');
+let target={x:320,y:170,r:25},score=0,remaining=30,timer=null,running=false;
+function drawAim(){
+ ctx.clearRect(0,0,640,340);ctx.fillStyle='#090909';ctx.fillRect(0,0,640,340);
+ ctx.strokeStyle='#242424';ctx.lineWidth=1;
+ for(let x=0;x<=640;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,340);ctx.stroke()}
+ for(let y=0;y<=340;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(640,y);ctx.stroke()}
+ ctx.strokeStyle='#777';ctx.lineWidth=2;ctx.beginPath();ctx.arc(target.x,target.y,target.r+8,0,Math.PI*2);ctx.stroke();
+ ctx.fillStyle='#eee';ctx.beginPath();ctx.arc(target.x,target.y,target.r,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#111';ctx.beginPath();ctx.arc(target.x,target.y,8,0,Math.PI*2);ctx.fill();
+ if(!running){ctx.fillStyle='#aaa';ctx.font='bold 18px system-ui';ctx.textAlign='center';ctx.fillText('TEKAN MULAI UNTUK BERLATIH',320,310)}
+}
+function moveTarget(){target.x=45+Math.random()*550;target.y=45+Math.random()*245;drawAim()}
+function updateStats(){document.getElementById('score').textContent=score;document.getElementById('time').textContent=remaining}
+function stop(){running=false;clearInterval(timer);timer=null;drawAim()}
+document.getElementById('start').addEventListener('click',()=>{stop();score=0;remaining=30;running=true;moveTarget();updateStats();timer=setInterval(()=>{remaining--;updateStats();if(remaining<=0){stop()}},1000)});
+aim.addEventListener('pointerdown',e=>{if(!running)return;const r=aim.getBoundingClientRect();const x=(e.clientX-r.left)*aim.width/r.width;const y=(e.clientY-r.top)*aim.height/r.height;if(Math.hypot(x-target.x,y-target.y)<=target.r+8){score++;updateStats();moveTarget()}});
+drawAim();
+const radar=document.getElementById('radarCanvas'),rctx=radar.getContext('2d');
+function drawRadar(){
+ rctx.clearRect(0,0,640,340);rctx.fillStyle='#090909';rctx.fillRect(0,0,640,340);
+ rctx.strokeStyle='#444';rctx.lineWidth=2;
+ [55,110,165].forEach(rad=>{rctx.beginPath();rctx.arc(320,170,rad,0,Math.PI*2);rctx.stroke()});
+ rctx.beginPath();rctx.moveTo(320,0);rctx.lineTo(320,340);rctx.moveTo(0,170);rctx.lineTo(640,170);rctx.stroke();
+ rctx.fillStyle='#fff';rctx.beginPath();rctx.arc(320,170,9,0,Math.PI*2);rctx.fill();
+ for(let i=0;i<7;i++){let a=Math.random()*Math.PI*2,d=35+Math.random()*135,x=320+Math.cos(a)*d,y=170+Math.sin(a)*d;rctx.fillStyle='#bbb';rctx.beginPath();rctx.arc(x,y,7,0,Math.PI*2);rctx.fill();rctx.strokeStyle='#eee';rctx.stroke()}
+ rctx.fillStyle='#aaa';rctx.font='14px system-ui';rctx.fillText('SIMULATED TARGETS',16,25);
+}
+document.getElementById('refreshRadar').addEventListener('click',drawRadar);drawRadar();
+document.getElementById('save').addEventListener('click',()=>{
+ const ids=['general','red','scope2','scope4'];let values={};
+ for(const id of ids){const n=Number(document.getElementById(id).value);if(!Number.isFinite(n)||n<0||n>200){document.getElementById('saved').textContent='Masukkan angka 0–200 untuk semua nilai.';return}values[id]=n}
+ values.device=document.getElementById('device').value;
+ try{localStorage.setItem('bw_ff_sensitivity',JSON.stringify(values));document.getElementById('saved').textContent='Catatan tersimpan di browser perangkat ini: '+ids.map(id=>id+' '+values[id]).join(' · ')+' · '+values.device}catch(e){document.getElementById('saved').textContent='Penyimpanan browser tidak tersedia. Catat nilainya secara manual.'}
+});
+try{const v=JSON.parse(localStorage.getItem('bw_ff_sensitivity')||'null');if(v){['general','red','scope2','scope4'].forEach(id=>{if(v[id]!==undefined)document.getElementById(id).value=v[id]});if(v.device)document.getElementById('device').value=v.device;document.getElementById('saved').textContent='Catatan sebelumnya dimuat dari browser.'}}catch(e){}
+</script>
+</body>
+</html>
